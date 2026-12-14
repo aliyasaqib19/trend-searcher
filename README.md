@@ -147,3 +147,4 @@ Trends are information, not financial or investment advice.
 Made with care by **[Axonill](https://axonill.com)** · *Innovating Digital Experiences.*
 
 </div>
+
