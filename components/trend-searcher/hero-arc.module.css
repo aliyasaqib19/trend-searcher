@@ -1,0 +1,67 @@
+/* Landing hero — a glowing horizon dome over the wordmark.
+   Colours come from the brand tokens (blue → cyan on navy); no new hex values. */
+
+.stage {
+  perspective: 1400px;
+}
+
+/* The whole composition tilts towards the pointer (set by the component). */
+.tilt {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* A floor of soft tiles receding into the distance. */
+.floor {
+  position: absolute;
+  inset: auto -40% -30% -40%;
+  height: 70%;
+  transform: rotateX(68deg);
+  transform-origin: 50% 100%;
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--brand-secondary) 22%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--brand-secondary) 22%, transparent) 1px, transparent 1px);
+  background-size: 120px 120px;
+  mask-image: linear-gradient(to top, black 0%, transparent 85%);
+  opacity: 0.55;
+}
+
+/* Light travelling along the rim of the dome. */
+.sweep {
+  stroke-dasharray: 90 1000;
+  animation: sweep 7s linear infinite;
+}
+@keyframes sweep {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -1090; }
+}
+
+/* The bright point at the top of the dome breathes slowly. */
+.flare {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: flare 5s ease-in-out infinite;
+}
+@keyframes flare {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+/* The dome rises into place once, on load. */
+.rise {
+  animation: rise 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18%); }
+  to { opacity: 1; transform: none; }
+}
+
+.letter {
+  text-shadow: 0 0 40px color-mix(in oklab, var(--brand-secondary) 55%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt { transition: none; transform: none; }
+  .sweep, .flare, .rise { animation: none; }
+}

@@ -1,0 +1,91 @@
+/* ===========================================================================
+   TREND SEARCHER — "Editorial" palette and type, scoped to the product.
+   `.ts-theme` wraps the whole app (app/layout.tsx). Documented in
+   CLAUDE.md → "Palette and type".
+
+   Data-journalism look: paper and ink, one deep green for "rising", red for
+   "cooling". Glow only in the dark page openers (`.ts-night`).
+   Text tokens pass WCAG AA on their surface.
+   =========================================================================== */
+.ts-theme {
+  /* Type: Newsreader (serif) for headlines, IBM Plex Sans for text,
+     IBM Plex Mono for figures. Re-points the variables the shared
+     font-heading / font-sans utilities read. */
+  --font-poppins: var(--font-newsreader);
+  --font-inter: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
+
+  --brand-secondary: #0b6e4f; /* deep green — the one accent */
+  --brand-accent: #0b6e4f;
+  --brand-success: #0b6e4f; /* rising */
+  --destructive: #b42318; /* cooling */
+  --background: #f7f5f0; /* paper */
+  --foreground: #16181d; /* ink */
+  --card: #fbfaf7;
+  --card-foreground: #16181d;
+  --popover: #fbfaf7;
+  --popover-foreground: #16181d;
+  --primary: #16181d;
+  --primary-foreground: #f7f5f0;
+  --secondary: #efece5;
+  --secondary-foreground: #16181d;
+  --muted: #efece5;
+  --muted-foreground: #5b6068;
+  --accent: #e6efe9;
+  --accent-foreground: #16181d;
+  --border: #e0dcd2;
+  --input: #d6d1c5;
+  --ring: #0b6e4f;
+  --chart-1: #0b6e4f;
+  --chart-2: #16181d;
+  --chart-3: #8a8f98;
+}
+
+.dark .ts-theme,
+.ts-theme .ts-night {
+  --brand-secondary: #4cc38a;
+  --brand-accent: #4cc38a;
+  --brand-success: #4cc38a;
+  --destructive: #f97066;
+  --background: #111315;
+  --foreground: #eceae4;
+  --card: #17191c;
+  --card-foreground: #eceae4;
+  --popover: #17191c;
+  --popover-foreground: #eceae4;
+  --primary: #eceae4;
+  --primary-foreground: #111315;
+  --secondary: #1f2225;
+  --secondary-foreground: #eceae4;
+  --muted: #1f2225;
+  --muted-foreground: #9ba0a7;
+  --accent: #1c2a24;
+  --accent-foreground: #eceae4;
+  --border: #2a2d31;
+  --input: #34383d;
+  --ring: #4cc38a;
+  --chart-1: #4cc38a;
+  --chart-2: #eceae4;
+  --chart-3: #6b7079;
+}
+
+/* Headlines: serif, set a little lighter and looser than the site's Poppins. */
+.ts-theme :is(h1, h2) {
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+/* Small headings stay in the text face — serif at card size reads as decoration. */
+.ts-theme :is(h3, h4, h5, h6) {
+  font-family: var(--font-plex-sans);
+  letter-spacing: 0;
+}
+.ts-theme .tabular-nums {
+  font-family: var(--font-plex-mono);
+  font-feature-settings: "tnum";
+}
+
+/* The glowing button on the phone screen breathes slowly. */
+@keyframes ts-breathe {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 24px color-mix(in oklab, var(--brand-secondary) 55%, transparent); }
+  50% { transform: scale(1.08); box-shadow: 0 0 44px color-mix(in oklab, var(--brand-secondary) 85%, transparent); }
+}

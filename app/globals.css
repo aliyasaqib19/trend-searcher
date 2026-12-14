@@ -1,0 +1,297 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------ *
+ * Axonill theme tokens
+ * Axonill logo palette and theme-aware accents.
+ * Fonts: Poppins (headings), Inter (body)
+ * ------------------------------------------------------------------ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Fonts */
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-poppins);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Explicit brand utilities: bg-brand, text-brand-secondary, bg-accent-cyan, text-success ... */
+  --color-brand: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-accent-cyan: var(--brand-accent);
+  --color-success: var(--brand-success);
+  --color-info: var(--status-info);
+  --color-button-accent: var(--hero-dark-blue);
+
+  /* shadcn semantic tokens */
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Trend Searcher motion: aurora glow, floating chips, page entrance, shimmer. */
+@theme {
+  --animate-ts-aurora: ts-aurora 18s ease-in-out infinite alternate;
+  --animate-ts-float: ts-float 6s ease-in-out infinite;
+  --animate-ts-page-in: ts-page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-ts-shimmer: ts-shimmer 6s linear infinite;
+  --animate-ts-draw: ts-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  @keyframes ts-aurora {
+    0% { transform: translate3d(-8%, -4%, 0) scale(1) rotate(0deg); }
+    50% { transform: translate3d(6%, 4%, 0) scale(1.12) rotate(8deg); }
+    100% { transform: translate3d(-2%, 8%, 0) scale(0.95) rotate(-6deg); }
+  }
+  @keyframes ts-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes ts-page-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes ts-draw {
+    from { clip-path: inset(-20% 100% -20% 0); }
+    to { clip-path: inset(-20% 0 -20% 0); }
+  }
+  @keyframes ts-shimmer {
+    from { background-position: 0% 50%; }
+    to { background-position: 200% 50%; }
+  }
+}
+
+/* Marquee animation for the "Trusted By" strip (track holds 2 copies → -50% loops) */
+@theme {
+  --animate-marquee: marquee 32s linear infinite;
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+:root {
+  --radius: 0.75rem;
+
+  --brand-purple: #6b2684;
+  --brand-magenta: #bf4995;
+  --brand-cyan: #09aace;
+  --brand-gradient: linear-gradient(110deg, var(--brand-purple) 0%, var(--brand-magenta) 48%, var(--brand-cyan) 100%);
+  --brand-primary: #0f172a;
+  --brand-secondary: var(--hero-dark-blue);
+  --brand-accent: var(--hero-dark-cyan);
+  --brand-success: #10b981;
+  --status-info: #2563eb;
+  --hero-dark-blue: #2563eb;
+  --hero-dark-cyan: #06b6d4;
+  --backdrop-blue: var(--hero-dark-blue);
+  --backdrop-cyan: var(--hero-dark-cyan);
+
+  /* Light theme */
+  --background: #f8fafc; /* brand background */
+  --foreground: #0f172a;
+
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+
+  --primary: #0f172a;
+  --primary-foreground: #f8fafc;
+
+  --secondary: #f1f5f9; /* slate-100 surface */
+  --secondary-foreground: #0f172a;
+
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b; /* slate-500 */
+
+  --accent: #e0f2fe;
+  --accent-foreground: #0f172a;
+
+  --destructive: #ef4444;
+
+  --border: #e2e8f0; /* slate-200 */
+  --input: #e2e8f0;
+  --ring: var(--brand-secondary);
+
+  --chart-1: var(--brand-secondary);
+  --chart-2: var(--brand-accent);
+  --chart-3: #10b981;
+  --chart-4: #0f172a;
+  --chart-5: #64748b;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #0f172a;
+  --sidebar-primary-foreground: #f8fafc;
+  --sidebar-accent: #f1f5f9;
+  --sidebar-accent-foreground: #0f172a;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: var(--ring);
+}
+
+.dark {
+  --status-info: #60a5fa;
+  --backdrop-blue: #60a5fa;
+  --backdrop-cyan: #22d3ee;
+  --brand-gradient: linear-gradient(to right in oklab, var(--brand-secondary), var(--brand-accent));
+
+  /* Dark theme */
+  --background: #020617; /* brand dark background */
+  --foreground: #f8fafc;
+
+  --card: #0f172a;
+  --card-foreground: #f8fafc;
+  --popover: #0f172a;
+  --popover-foreground: #f8fafc;
+
+  --primary: var(--hero-dark-blue);
+  --primary-foreground: #f8fafc;
+
+  --secondary: #1e293b;
+  --secondary-foreground: #f8fafc;
+
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8; /* slate-400 */
+
+  --accent: #1e293b;
+  --accent-foreground: #f8fafc;
+
+  --destructive: #f87171;
+
+  --border: #1e293b;
+  --input: #1e293b;
+  --ring: var(--hero-dark-blue);
+
+  --chart-1: var(--backdrop-blue);
+  --chart-2: var(--backdrop-cyan);
+  --chart-3: #34d399;
+  --chart-4: #f8fafc;
+  --chart-5: #94a3b8;
+
+  --sidebar: var(--card);
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: var(--hero-dark-blue);
+  --sidebar-primary-foreground: #f8fafc;
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: #f8fafc;
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+@utility brand-gradient {
+  background-image: var(--brand-gradient);
+}
+
+@utility brand-action {
+  background-image: linear-gradient(to bottom right in oklab, var(--brand-secondary) 0%, var(--brand-accent) 100%);
+}
+
+@utility button-hover-gradient {
+  background-image: linear-gradient(var(--button-gradient-direction, to right) in oklab, var(--hero-dark-blue) 0%, var(--hero-dark-cyan) 100%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans antialiased;
+    scroll-behavior: smooth;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+  /* Offset anchored sections so the sticky navbar doesn't cover them */
+  section[id],
+  [data-anchor] {
+    scroll-margin-top: 5rem;
+  }
+  /* Respect users who prefer reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Trend Searcher: moving gradient text ("One search.") — brand blue → cyan only. */
+@utility ts-shimmer-text {
+  background-image: linear-gradient(90deg in oklab, var(--brand-secondary), var(--brand-accent), var(--brand-secondary));
+  background-size: 200% 100%;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Trend Searcher: faint grid that fades out towards the edges. */
+@utility ts-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 30%, transparent 75%);
+}
+
+/* Trend Searcher: cursor spotlight. The element sets --spot-x/--spot-y on pointer move. */
+@utility ts-spotlight {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: radial-gradient(360px circle at var(--spot-x, 50%) var(--spot-y, 50%), color-mix(in oklab, var(--brand-accent) 14%, transparent), transparent 70%);
+  }
+  &:hover::before { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ts-aurora, .animate-ts-float, .animate-ts-shimmer, .animate-ts-page-in, .animate-ts-draw { animation: none; }
+}
